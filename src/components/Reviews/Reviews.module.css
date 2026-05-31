@@ -1,0 +1,61 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--color-input-bg);
+  border-radius: 10px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-badge-bg);
+  color: var(--color-grey-green);
+  font-weight: 600;
+  font-size: 24px;
+}
+
+.name {
+  font-weight: 600;
+  color: var(--color-main);
+  margin-bottom: 4px;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.star {
+  color: var(--color-gray-light);
+  font-size: 16px;
+}
+
+.starFilled {
+  color: var(--color-rating);
+}
+
+.comment {
+  color: var(--color-gray);
+}
+
+.empty {
+  color: var(--color-gray);
+}

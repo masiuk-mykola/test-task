@@ -1,0 +1,104 @@
+.card {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  background: var(--color-input-bg);
+  border-radius: 20px;
+}
+
+.image {
+  flex-shrink: 0;
+  width: 292px;
+  height: 292px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--color-badge-bg);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.headRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.name {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-main);
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.price {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-main);
+}
+
+.favBtn {
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--color-main);
+  transition: color 0.2s, transform 0.1s;
+}
+
+.favBtn:active {
+  transform: scale(0.9);
+}
+
+.favActive {
+  color: var(--color-grey-green);
+}
+
+.meta {
+  display: flex;
+  gap: 16px;
+  color: var(--color-main);
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.location {
+  color: var(--color-main);
+}
+
+.description {
+  color: var(--color-gray);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.showMore {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 16px 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-grey-green);
+  color: var(--color-white);
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.showMore:hover {
+  background: var(--color-green-hover);
+}

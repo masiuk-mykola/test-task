@@ -1,0 +1,46 @@
+.header {
+  background: var(--color-input-bg);
+}
+
+.inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 24px var(--container-padding);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-main);
+  letter-spacing: -0.4px;
+}
+
+.logoAccent {
+  font-weight: 600;
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+  margin: 0 auto;
+}
+
+.link {
+  color: var(--color-main);
+  font-weight: 500;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.link:hover {
+  color: var(--color-grey-green);
+}
+
+.active {
+  color: var(--color-grey-green);
+  border-bottom-color: var(--color-grey-green);
+}
