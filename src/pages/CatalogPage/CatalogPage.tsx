@@ -1,16 +1,16 @@
 import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import {
   selectCampers,
   selectError,
   selectHasMore,
   selectIsLoading,
   selectPage,
-} from '../../redux/campers/selectors';
-import { fetchCampers } from '../../redux/campers/operations';
-import Filters from '../../components/Filters/Filters';
-import CamperCard from '../../components/CamperCard/CamperCard';
-import Loader from '../../components/Loader/Loader';
+} from '@/redux/campers/selectors';
+import { fetchCampers } from '@/redux/campers/operations';
+import Filters from '@/components/Filters/Filters';
+import CamperCard from '@/components/CamperCard/CamperCard';
+import Loader from '@/components/Loader/Loader';
 import styles from './CatalogPage.module.css';
 
 /** Catalog: filter sidebar + paginated, filterable list of campers. */

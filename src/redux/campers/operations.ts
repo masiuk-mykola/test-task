@@ -1,9 +1,9 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
-import { api } from '../../api/axios';
-import { buildParams } from '../../utils/buildParams';
-import type { Camper, CampersResponse } from '../../types/camper';
-import type { RootState } from '../store';
+import { api } from '@/api/axios';
+import { buildParams } from '@/utils/buildParams';
+import type { Camper, CampersResponse } from '@/types/camper';
+import type { RootState } from '@/redux/store';
 
 export const CAMPERS_PER_PAGE = 4;
 

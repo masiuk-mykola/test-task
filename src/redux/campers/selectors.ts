@@ -1,4 +1,4 @@
-import type { RootState } from '../store';
+import type { RootState } from '@/redux/store';
 
 export const selectCampers = (state: RootState) => state.campers.items;
 export const selectTotal = (state: RootState) => state.campers.total;

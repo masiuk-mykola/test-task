@@ -12,14 +12,13 @@
 }
 
 .logo {
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--color-main);
-  letter-spacing: -0.4px;
+  display: flex;
+  align-items: center;
 }
 
-.logoAccent {
-  font-weight: 600;
+.logo img {
+  display: block;
+  height: auto;
 }
 
 .nav {
@@ -31,9 +30,11 @@
 .link {
   color: var(--color-main);
   font-weight: 500;
-  padding: 4px 0;
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+  font-size: 16px;
+  line-height: 24px;
 }
 
 .link:hover {
@@ -42,5 +43,4 @@
 
 .active {
   color: var(--color-grey-green);
-  border-bottom-color: var(--color-grey-green);
 }

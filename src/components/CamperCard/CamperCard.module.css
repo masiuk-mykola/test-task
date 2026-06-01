@@ -52,7 +52,9 @@
   font-size: 24px;
   line-height: 1;
   color: var(--color-main);
-  transition: color 0.2s, transform 0.1s;
+  transition:
+    color 0.2s,
+    transform 0.1s;
 }
 
 .favBtn:active {
@@ -75,8 +77,15 @@
   gap: 4px;
 }
 
+.star {
+  color: var(--color-rating);
+}
+
 .location {
   color: var(--color-main);
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .description {

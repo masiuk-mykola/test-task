@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import type { Review } from '../../types/camper';
+import type { Review } from '@/types/camper';
 import styles from './Reviews.module.css';
 
 interface ReviewsProps {
@@ -22,7 +22,6 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-/** User reviews list with a 5-star rating per review. */
 export default function Reviews({ reviews }: ReviewsProps) {
   if (reviews.length === 0) {
     return <p className={styles.empty}>No reviews yet.</p>;

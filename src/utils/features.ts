@@ -1,11 +1,11 @@
-import type { Camper } from '../types/camper';
+import type { Camper } from '@/types/camper';
 
 /** Readable label for a camper body form value. */
 export const FORM_LABELS: Record<string, string> = {
   alcove: 'Alcove',
   panelTruck: 'Panel truck',
   fullyIntegrated: 'Fully Integrated',
-  semiIntegrated: 'Semi Integrated',
+  semiIntegrated: 'Semi Integrated'
 };
 
 export function formatForm(form: string): string {
@@ -26,7 +26,7 @@ const BOOLEAN_KEYS = [
   'refrigerator',
   'microwave',
   'gas',
-  'water',
+  'water'
 ] as const;
 
 const BOOLEAN_LABELS: Record<(typeof BOOLEAN_KEYS)[number], string> = {
@@ -38,7 +38,7 @@ const BOOLEAN_LABELS: Record<(typeof BOOLEAN_KEYS)[number], string> = {
   refrigerator: 'Refrigerator',
   microwave: 'Microwave',
   gas: 'Gas',
-  water: 'Water',
+  water: 'Water'
 };
 
 export interface FeatureBadge {
@@ -46,15 +46,14 @@ export interface FeatureBadge {
   label: string;
 }
 
-/**
- * Returns the active feature badges for a camper: transmission and engine
- * (from their values), every truthy boolean amenity, and the body form.
- */
 export function getActiveFeatures(camper: Camper): FeatureBadge[] {
   const badges: FeatureBadge[] = [];
 
   if (camper.transmission) {
-    badges.push({ key: 'transmission', label: capitalize(camper.transmission) });
+    badges.push({
+      key: 'transmission',
+      label: capitalize(camper.transmission)
+    });
   }
   if (camper.engine) {
     badges.push({ key: 'engine', label: capitalize(camper.engine) });
@@ -71,17 +70,17 @@ export function getActiveFeatures(camper: Camper): FeatureBadge[] {
   return badges;
 }
 
-/**
- * Compact badge set shown on catalog cards: the vehicle "type" attributes
- * (transmission, engine, body form) — matching the design.
- */
 export function getSummaryFeatures(camper: Camper): FeatureBadge[] {
+  console.log('camper', camper);
   const badges: FeatureBadge[] = [];
-  if (camper.transmission) {
-    badges.push({ key: 'transmission', label: capitalize(camper.transmission) });
-  }
   if (camper.engine) {
     badges.push({ key: 'engine', label: capitalize(camper.engine) });
+  }
+  if (camper.transmission) {
+    badges.push({
+      key: 'transmission',
+      label: capitalize(camper.transmission)
+    });
   }
   if (camper.form) {
     badges.push({ key: 'form', label: formatForm(camper.form) });
@@ -89,14 +88,13 @@ export function getSummaryFeatures(camper: Camper): FeatureBadge[] {
   return badges;
 }
 
-/** Detail rows for the camper details page. */
 export const DETAIL_KEYS = [
   'form',
   'length',
   'width',
   'height',
   'tank',
-  'consumption',
+  'consumption'
 ] as const;
 
 export const DETAIL_LABELS: Record<(typeof DETAIL_KEYS)[number], string> = {
@@ -105,5 +103,5 @@ export const DETAIL_LABELS: Record<(typeof DETAIL_KEYS)[number], string> = {
   width: 'Width',
   height: 'Height',
   tank: 'Tank',
-  consumption: 'Consumption',
+  consumption: 'Consumption'
 };

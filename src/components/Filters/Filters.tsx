@@ -1,29 +1,35 @@
 import { useState, type FormEvent } from 'react';
-import type { Filters as FiltersType } from '../../types/camper';
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { selectFilters } from '../../redux/filters/selectors';
-import { setFilters, resetFilters, initialFilters } from '../../redux/filters/slice';
-import { resetCampers } from '../../redux/campers/slice';
-import { fetchCampers } from '../../redux/campers/operations';
+import type { Filters as FiltersType } from '@/types/camper';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { selectFilters } from '@/redux/filters/selectors';
+import {
+  setFilters,
+  resetFilters,
+  initialFilters
+} from '@/redux/filters/slice';
+import { resetCampers } from '@/redux/campers/slice';
+import { fetchCampers } from '@/redux/campers/operations';
 import styles from './Filters.module.css';
+
+import MapIcon from '@/assets/icons/map.svg?react';
 
 const FORM_OPTIONS = [
   { value: 'alcove', label: 'Alcove' },
   { value: 'panelTruck', label: 'Panel Van' },
   { value: 'fullyIntegrated', label: 'Integrated' },
-  { value: 'semiIntegrated', label: 'Semi Integrated' },
+  { value: 'semiIntegrated', label: 'Semi Integrated' }
 ];
 
 const ENGINE_OPTIONS = [
   { value: 'diesel', label: 'Diesel' },
   { value: 'petrol', label: 'Petrol' },
   { value: 'hybrid', label: 'Hybrid' },
-  { value: 'electric', label: 'Electric' },
+  { value: 'electric', label: 'Electric' }
 ];
 
 const TRANSMISSION_OPTIONS = [
   { value: 'automatic', label: 'Automatic' },
-  { value: 'manual', label: 'Manual' },
+  { value: 'manual', label: 'Manual' }
 ];
 
 interface RadioGroupProps {
@@ -34,7 +40,13 @@ interface RadioGroupProps {
   onSelect: (name: keyof FiltersType, value: string) => void;
 }
 
-function RadioGroup({ title, name, options, selected, onSelect }: RadioGroupProps) {
+function RadioGroup({
+  title,
+  name,
+  options,
+  selected,
+  onSelect
+}: RadioGroupProps) {
   return (
     <fieldset className={styles.group}>
       <legend className={styles.legend}>{title}</legend>
@@ -57,15 +69,16 @@ function RadioGroup({ title, name, options, selected, onSelect }: RadioGroupProp
   );
 }
 
-/** Catalog filter sidebar. Edits a local draft, commits on Search. */
 export default function Filters() {
   const dispatch = useAppDispatch();
   const committed = useAppSelector(selectFilters);
   const [draft, setDraft] = useState<FiltersType>(committed);
 
-  // Allow re-selecting a checked radio to clear that group.
   const handleSelect = (name: keyof FiltersType, value: string) =>
-    setDraft((prev) => ({ ...prev, [name]: prev[name] === value ? '' : value }));
+    setDraft((prev) => ({
+      ...prev,
+      [name]: prev[name] === value ? '' : value
+    }));
 
   const applyAndFetch = (filters: FiltersType) => {
     dispatch(setFilters(filters));
@@ -90,12 +103,7 @@ export default function Filters() {
         <label className={styles.field}>
           <span className={styles.label}>Location</span>
           <span className={styles.inputWrap}>
-            <svg className={styles.pin} viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"
-                fill="currentColor"
-              />
-            </svg>
+            <MapIcon className={styles.pin} aria-hidden="true" />
             <input
               type="text"
               className={styles.input}

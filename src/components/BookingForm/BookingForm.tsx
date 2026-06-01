@@ -15,23 +15,21 @@ const schema: yup.ObjectSchema<BookingFormValues> = yup.object({
     .string()
     .trim()
     .email('Enter a valid email')
-    .required('Email is required'),
+    .required('Email is required')
 });
 
-/** Booking request form. On valid submit shows a success notification. */
 export default function BookingForm() {
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting }
   } = useForm<BookingFormValues>({
     resolver: yupResolver(schema),
-    defaultValues: { name: '', email: '' },
+    defaultValues: { name: '', email: '' }
   });
 
   const onSubmit = (data: BookingFormValues) => {
-    // No real booking endpoint — confirm success to the user and reset.
     console.info('Booking submitted', data);
     toast.success('Booking successful! We will contact you soon.');
     reset();
@@ -54,7 +52,9 @@ export default function BookingForm() {
           aria-invalid={!!errors.name}
           {...register('name')}
         />
-        {errors.name && <span className={styles.error}>{errors.name.message}</span>}
+        {errors.name && (
+          <span className={styles.error}>{errors.name.message}</span>
+        )}
       </div>
 
       <div className={styles.field}>

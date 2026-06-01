@@ -1,9 +1,8 @@
 import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
-import Header from '../Header/Header';
-import Loader from '../Loader/Loader';
+import Header from '@/components/Header/Header';
+import Loader from '@/components/Loader/Loader';
 
-/** App shell: persistent header + routed page content. */
 export default function Layout() {
   return (
     <>

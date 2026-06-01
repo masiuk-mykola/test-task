@@ -1,26 +1,25 @@
 import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import {
   selectCurrentCamper,
   selectCurrentError,
-  selectIsLoadingCurrent,
-} from '../../redux/campers/selectors';
-import { fetchCamperById } from '../../redux/campers/operations';
-import { formatPrice } from '../../utils/formatPrice';
+  selectIsLoadingCurrent
+} from '@/redux/campers/selectors';
+import { fetchCamperById } from '@/redux/campers/operations';
+import { formatPrice } from '@/utils/formatPrice';
 import {
   DETAIL_KEYS,
   DETAIL_LABELS,
   formatForm,
-  getActiveFeatures,
-} from '../../utils/features';
-import FeatureBadges from '../../components/FeatureBadges/FeatureBadges';
-import Reviews from '../../components/Reviews/Reviews';
-import BookingForm from '../../components/BookingForm/BookingForm';
-import Loader from '../../components/Loader/Loader';
+  getActiveFeatures
+} from '@/utils/features';
+import FeatureBadges from '@/components/FeatureBadges/FeatureBadges';
+import Reviews from '@/components/Reviews/Reviews';
+import BookingForm from '@/components/BookingForm/BookingForm';
+import Loader from '@/components/Loader/Loader';
 import styles from './CamperDetailsPage.module.css';
 
-/** Camper details: gallery, summary, features, reviews and a booking form. */
 export default function CamperDetailsPage() {
   const { id } = useParams<{ id: string }>();
   const dispatch = useAppDispatch();

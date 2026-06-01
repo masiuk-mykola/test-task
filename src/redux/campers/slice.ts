@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import type { Camper } from '../../types/camper';
+import type { Camper } from '@/types/camper';
 import { fetchCampers, fetchCamperById } from './operations';
 
 interface CampersState {

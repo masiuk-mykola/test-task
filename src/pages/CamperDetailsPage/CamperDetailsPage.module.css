@@ -4,15 +4,14 @@
   padding: 48px var(--container-padding);
   display: flex;
   flex-direction: column;
-  gap: 60px;
+  gap: 88px;
 }
 
-/* ---- Overview: gallery + summary ---- */
 .overview {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px;
-  align-items: start;
+  gap: 24px;
+  align-items: stretch;
 }
 
 .gallery {
@@ -50,13 +49,17 @@
 .summaryCol {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
+}
+
+.summaryCol .card:last-child {
+  flex: 1;
 }
 
 .card {
   background: var(--color-input-bg);
   border-radius: 10px;
-  padding: 40px;
+  padding: 24px;
 }
 
 .name {
@@ -131,25 +134,22 @@
   font-weight: 500;
 }
 
-/* ---- Bottom: reviews + booking form ---- */
 .bottom {
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 24px;
 }
 
 .reviewsTitle {
   font-size: 20px;
   font-weight: 600;
   color: var(--color-main);
-  padding-top: 44px;
-  border-top: 1px solid var(--color-gray-light);
 }
 
 .bottomGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px;
+  gap: 48px;
   align-items: start;
 }
 

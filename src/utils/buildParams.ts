@@ -1,4 +1,4 @@
-import type { Filters } from '../types/camper';
+import type { Filters } from '@/types/camper';
 
 /**
  * Converts the filters state into query params for GET /campers.

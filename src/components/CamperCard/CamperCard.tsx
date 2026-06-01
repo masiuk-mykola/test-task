@@ -1,18 +1,18 @@
 import clsx from 'clsx';
-import type { Camper } from '../../types/camper';
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { toggleFavorite } from '../../redux/favorites/slice';
-import { selectIsFavorite } from '../../redux/favorites/selectors';
-import { formatPrice } from '../../utils/formatPrice';
-import { getSummaryFeatures } from '../../utils/features';
-import FeatureBadges from '../FeatureBadges/FeatureBadges';
+import type { Camper } from '@/types/camper';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { toggleFavorite } from '@/redux/favorites/slice';
+import { selectIsFavorite } from '@/redux/favorites/selectors';
+import { formatPrice } from '@/utils/formatPrice';
+import { getSummaryFeatures } from '@/utils/features';
+import FeatureBadges from '@/components/FeatureBadges/FeatureBadges';
 import styles from './CamperCard.module.css';
+import MapIcon from '@/assets/icons/map.svg?react';
 
 interface CamperCardProps {
   camper: Camper;
 }
 
-/** Catalog list item: preview, summary, equipment and actions. */
 export default function CamperCard({ camper }: CamperCardProps) {
   const dispatch = useAppDispatch();
   const isFavorite = useAppSelector(selectIsFavorite(camper.id));
@@ -49,9 +49,14 @@ export default function CamperCard({ camper }: CamperCardProps) {
 
         <div className={styles.meta}>
           <span className={styles.rating}>
-            ★ {camper.rating} ({camper.reviews.length} Reviews)
+            <span className={styles.star}>★</span> {camper.rating} (
+            {camper.reviews.length} Reviews)
           </span>
-          <span className={styles.location}>{camper.location}</span>
+
+          <span className={styles.location}>
+            <MapIcon className={styles.pin} aria-hidden="true" />
+            {camper.location}
+          </span>
         </div>
 
         <p className={styles.description}>{camper.description}</p>

@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { Filters } from '../../types/camper';
+import type { Filters } from '@/types/camper';
 
 const initialState: Filters = {
   location: '',

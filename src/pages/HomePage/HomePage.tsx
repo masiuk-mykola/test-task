@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import styles from './HomePage.module.css';
 
-/** Landing page with the hero banner and primary call to action. */
 export default function HomePage() {
   const navigate = useNavigate();
 
